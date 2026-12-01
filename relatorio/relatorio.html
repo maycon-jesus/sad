@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório: CrediSAD, Sistema de Apoio à Decisão para Risco de Crédito</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Serif", "DejaVu Serif", Georgia, serif; font-size: 11pt; line-height: 1.5; color: #1a1f2b; margin: 0; }
+  h1, h2, h3, th, .caption, .cover, .kpi { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; }
+  h2 { font-size: 15pt; color: #1e4f8c; border-bottom: 1.5px solid #1e4f8c; padding-bottom: 3pt; margin: 22pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14pt 0 5pt; break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  a { color: #1e4f8c; word-break: break-all; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+  .cover .inst { font-size: 12pt; letter-spacing: .5pt; text-transform: uppercase; color: #444; }
+  .cover h1 { font-size: 24pt; color: #1e4f8c; margin: 0 0 8pt; }
+  .cover .sub { font-size: 14pt; color: #333; }
+  .cover .authors { font-size: 12pt; line-height: 1.8; }
+  .fill { background: #fff3b0; padding: 0 4pt; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #c9d1dd; }
+  figure img { max-height: 112mm; }
+  figure.tall img { max-height: 205mm; }
+  .keep { break-inside: avoid; }
+  table.res { font-size: 8.5pt; } table.res td:nth-child(2) { white-space: nowrap; }
+  .caption { font-size: 9pt; color: #555; margin-top: 4pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid #c9d1dd; padding: 3.5pt 6pt; }
+  th { background: #eaf0f8; font-size: 9pt; text-align: left; }
+  td.n, th.n { text-align: right; }
+  td.c, th.c { text-align: center; }
+  .ok { color: #1a7a43; font-weight: bold; }
+  .err { color: #b3261e; font-weight: bold; }
+  .cm { width: auto; display: inline-table; margin: 4pt 14pt 10pt 0; }
+  .cm td { width: 70pt; text-align: center; }
+  .cm .g { background: #e3f3e8; } .cm .r { background: #fbe6e4; }
+  .pair { display: flex; gap: 10pt; flex-wrap: wrap; break-inside: avoid; }
+  .pair > div { flex: 1; }
+  .note { background: #f3f6fa; border-left: 3px solid #1e4f8c; padding: 6pt 10pt; font-size: 10pt; margin: 8pt 0; break-inside: avoid; }
+  ol li, ul li { margin-bottom: 3pt; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="inst">Sistemas de Apoio à Decisão 2026<br>Projeto Final</div>
+  <div>
+    <h1>CrediSAD</h1>
+    <div class="sub">Sistema de Apoio à Decisão para Análise de Risco de Crédito<br>
+      Comparação entre Árvore de Decisão e Regressão Logística</div>
+  </div>
+  <div class="authors">
+    <strong>Autor:</strong><br>
+    Maycon Jesus Pinto
+  </div>
+  <div class="inst" style="text-transform:none">Dezembro de 2026</div>
+</section>
+
+<h2>1. Objetivos do sistema</h2>
+<p>
+  O <strong>CrediSAD</strong> é um Sistema de Apoio à Decisão voltado a analistas de crédito. Seu objetivo é ajudar a
+  decidir se um pedido de empréstimo deve ser aprovado, estimando o risco de inadimplência do solicitante e explicando
+  o motivo da decisão. O sistema não substitui o analista: ele oferece uma recomendação objetiva e justificável
+  ("aprovar o crédito" ou "negar o crédito ou exigir garantias adicionais").
+</p>
+<h3>1.1 Problema resolvido: o que o sistema classifica e com base em quais dados</h3>
+<p>
+  O sistema <strong>classifica cada solicitante de empréstimo como "bom pagador" ou "mau pagador"</strong>
+  (alto risco de inadimplência). A classe positiva do problema é <em>mau pagador</em>. A classificação usa
+  18 atributos financeiros e cadastrais do cliente, informados no formulário da interface:
+</p>
+<ul>
+  <li><strong>Dados do empréstimo:</strong> valor do crédito, duração (meses), finalidade e parcela como percentual da renda disponível.</li>
+  <li><strong>Situação financeira:</strong> saldo da conta corrente, poupança/investimentos, histórico de crédito, número de créditos no banco, outros parcelamentos, outros devedores/fiadores e patrimônio.</li>
+  <li><strong>Perfil do solicitante:</strong> idade, tempo no emprego atual, profissão, moradia, tempo na residência atual, número de dependentes e telefone registrado.</li>
+</ul>
+<p>
+  Os atributos <em>sexo/estado civil</em> e <em>trabalhador estrangeiro</em>, presentes na base original, foram
+  excluídos de propósito, pois usá-los numa decisão de crédito seria discriminatório.
+</p>
+<p>
+  O usuário escolhe, na própria tela de análise, qual técnica usar: <strong>Árvore de Decisão</strong> ou
+  <strong>Regressão Logística</strong>. Para a árvore, o sistema mostra o caminho percorrido e a regra
+  "se-então" aplicada; para a regressão logística, mostra a contribuição de cada variável para o log-odds e a
+  probabilidade P(mau) resultante.
+</p>
+
+<h2>2. Base de dados</h2>
+<p>
+  Base utilizada: <strong>Statlog (German Credit Data)</strong>, do UCI Machine Learning Repository.<br>
+  Link: <a href="https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data">https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data</a>
+</p>
+<p>
+  A base contém 1000 clientes (700 bons e 300 maus pagadores). Ela foi dividida de forma estratificada em
+  700 clientes para treino (70%) e 300 para teste (30%).
+</p>
+
+<h2>3. Técnicas empregadas</h2>
+<p>
+  As duas técnicas foram implementadas do zero em JavaScript, sem bibliotecas de aprendizado de máquina
+  (<code>scripts/train.mjs</code>). Como a base é desbalanceada, as duas usam pesos de classe balanceados
+  (bom = 0,714; mau = 1,667). Os hiperparâmetros foram escolhidos por validação cruzada de 5 folds,
+  maximizando o F-Score. O limiar de decisão é P(mau) ≥ 50%.
+</p>
+<ul>
+  <li><strong>Árvore de Decisão (CART):</strong> critério de Gini, profundidade máxima 3 e no mínimo 40 amostras por folha. O resultado são poucas regras legíveis. O atributo mais importante é "não possui conta corrente" (59% da importância), seguido da duração do empréstimo (15%) e de "outros parcelamentos = nenhum" (13%).</li>
+  <li><strong>Regressão Logística:</strong> regularização L2 (λ = 0,01), treinada por gradiente descendente. As variáveis numéricas são padronizadas (z-score) e as categóricas passam por one-hot encoding com categoria de referência. Os pesos podem ser lidos como <em>odds ratio</em> (OR = e<sup>β</sup>). Por exemplo, "não possui conta corrente" tem OR = 0,32 (reduz a chance de inadimplência), e "histórico crítico / créditos em outros bancos" tem OR = 0,46.</li>
+</ul>
+
+<h2 class="pb">4. Utilização do sistema: passo a passo</h2>
+<p>A interface é uma aplicação web (Nuxt/Vue) com quatro telas: Início, Nova análise, Modelos e Experimentos.</p>
+
+<div class="keep"><h3>Passo 1: Tela inicial</h3>
+<p>Apresenta o objetivo do sistema, a base de dados utilizada e o desempenho dos dois modelos no conjunto de teste.
+O botão "Iniciar nova análise" leva ao formulário.</p>
+<figure class="tall"><img src="img/01-inicio.png"><div class="caption">Figura 1: Tela inicial do CrediSAD.</div></figure></div>
+
+<div class="keep"><h3>Passo 2: Formulário de análise</h3>
+<p>Na tela "Nova análise", o analista informa os dados do solicitante, organizados em três grupos. Os campos
+numéricos mostram a faixa observada na base. Também é possível preencher o formulário automaticamente com um dos
+12 casos de teste, pelo seletor no topo da página.</p>
+<figure><img src="img/02-formulario-vazio.png"><div class="caption">Figura 2: Formulário vazio.</div></figure></div>
+<figure><img src="img/03-formulario-preenchido.png"><div class="caption">Figura 3: Formulário preenchido com os dados do Caso de teste 1.</div></figure>
+
+<div class="keep"><h3>Passo 3: Escolha do método de classificação</h3>
+<p>No final do formulário fica o campo de escolha do método: <strong>Árvore de Decisão</strong> ou
+<strong>Regressão Logística</strong>. Depois de escolher, o usuário clica em "Analisar crédito".</p>
+<figure><img src="img/04-escolha-metodo.png"><div class="caption">Figura 4: Campo de escolha do método e botão "Analisar crédito".</div></figure></div>
+
+<div class="keep"><h3>Passo 4: Resultado com Árvore de Decisão</h3>
+<p>O sistema exibe a classificação, a recomendação e a probabilidade P(mau). Também mostra o caminho percorrido na
+árvore, a regra "se-então" aplicada e a árvore completa, com o caminho destacado. No Caso 1, a árvore classificou o
+cliente como <strong>mau pagador</strong> (P(mau) = 53,8%).</p>
+<figure class="tall"><img src="img/05-resultado-arvore.png"><div class="caption">Figura 5: Resultado do Caso 1 com Árvore de Decisão.</div></figure></div>
+
+<div class="keep"><h3>Passo 5: Resultado com Regressão Logística</h3>
+<p>Para o mesmo cliente, ao escolher a Regressão Logística, o sistema mostra a contribuição de cada variável para o
+logit (barras vermelhas aumentam o risco e verdes diminuem) e o cálculo da probabilidade pela função sigmoide. Aqui o
+cliente foi classificado como <strong>bom pagador</strong> (P(mau) = 46,3%). Esse é um exemplo de divergência
+entre as técnicas.</p>
+<figure class="tall"><img src="img/06-resultado-logistica.png"><div class="caption">Figura 6: Resultado do Caso 1 com Regressão Logística.</div></figure></div>
+
+<div class="keep"><h3>Passo 6: Comparação dos modelos</h3>
+<p>A tela "Modelos" apresenta as métricas e as matrizes de confusão dos dois modelos no conjunto de teste completo,
+a árvore aprendida, as regras extraídas e a tabela de coeficientes / odds ratio da regressão logística.</p>
+<figure><img src="img/07-modelos-topo.png"><div class="caption">Figura 7: Tela "Modelos": métricas e matrizes de confusão no conjunto de teste.</div></figure></div>
+
+<div class="keep"><h3>Passo 7: Registro dos experimentos</h3>
+<p>Na tela "Experimentos", o usuário registra manualmente o resultado exibido pelo sistema para cada caso e método.
+A página calcula VP, FP, VN, FN, precisão, recall e F-Score.</p>
+<figure class="tall"><img src="img/08-experimentos.png"><div class="caption">Figura 8: Tela "Experimentos" com os 24 testes registrados.</div></figure></div>
+
+<h2 class="pb">5. Resultados dos experimentos pela interface gráfica</h2>
+<p>
+  Foram usados <strong>12 exemplos</strong> do conjunto de teste, que não participaram do treinamento: 6 bons e
+  6 maus pagadores. Cada exemplo foi testado na interface com as duas técnicas, o que totaliza
+  <strong>24 testes</strong>. A classe positiva é <em>mau pagador</em>.
+</p>
+
+<table class="res">
+  <thead>
+    <tr><th class="c" rowspan="2">Caso</th><th rowspan="2">Finalidade · valor · duração · idade</th><th rowspan="2">Classe real</th>
+      <th class="c" colspan="3">Árvore de Decisão</th><th class="c" colspan="3">Regressão Logística</th></tr>
+    <tr><th>Previsto</th><th class="n">P(mau)</th><th class="c">Tipo</th><th>Previsto</th><th class="n">P(mau)</th><th class="c">Tipo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Móveis/equip. · 2210 DM · 10 m · 25 a</td><td>Mau</td><td>Mau</td><td class="n">53,8%</td><td class="c ok">VP</td><td>Bom</td><td class="n">46,3%</td><td class="c err">FN</td></tr>
+    <tr><td class="c">2</td><td>Carro novo · 5302 DM · 18 m · 36 a</td><td>Bom</td><td>Bom</td><td class="n">49,4%</td><td class="c ok">VN</td><td>Mau</td><td class="n">60,7%</td><td class="c err">FP</td></tr>
+    <tr><td class="c">3</td><td>Móveis/equip. · 4042 DM · 42 m · 36 a</td><td>Bom</td><td>Bom</td><td class="n">9,0%</td><td class="c ok">VN</td><td>Bom</td><td class="n">35,0%</td><td class="c ok">VN</td></tr>
+    <tr><td class="c">4</td><td>Rádio/TV · 1282 DM · 24 m · 32 a</td><td>Mau</td><td>Mau</td><td class="n">70,3%</td><td class="c ok">VP</td><td>Mau</td><td class="n">52,6%</td><td class="c ok">VP</td></tr>
+    <tr><td class="c">5</td><td>Rádio/TV · 1345 DM · 18 m · 26 a</td><td>Mau</td><td>Mau</td><td class="n">70,3%</td><td class="c ok">VP</td><td>Mau</td><td class="n">74,7%</td><td class="c ok">VP</td></tr>
+    <tr><td class="c">6</td><td>Negócios · 1908 DM · 30 m · 66 a</td><td>Mau</td><td>Mau</td><td class="n">70,3%</td><td class="c ok">VP</td><td>Bom</td><td class="n">39,3%</td><td class="c err">FN</td></tr>
+    <tr><td class="c">7</td><td>Carro usado · 2848 DM · 10 m · 32 a</td><td>Bom</td><td>Bom</td><td class="n">9,0%</td><td class="c ok">VN</td><td>Bom</td><td class="n">11,2%</td><td class="c ok">VN</td></tr>
+    <tr><td class="c">8</td><td>Rádio/TV · 3342 DM · 36 m · 51 a</td><td>Bom</td><td>Bom</td><td class="n">9,0%</td><td class="c ok">VN</td><td>Bom</td><td class="n">9,4%</td><td class="c ok">VN</td></tr>
+    <tr><td class="c">9</td><td>Reformas · 1108 DM · 12 m · 28 a</td><td>Mau</td><td>Mau</td><td class="n">70,3%</td><td class="c ok">VP</td><td>Mau</td><td class="n">62,3%</td><td class="c ok">VP</td></tr>
+    <tr><td class="c">10</td><td>Rádio/TV · 1979 DM · 15 m · 35 a</td><td>Bom</td><td>Bom</td><td class="n">9,0%</td><td class="c ok">VN</td><td>Bom</td><td class="n">15,4%</td><td class="c ok">VN</td></tr>
+    <tr><td class="c">11</td><td>Reformas · 639 DM · 12 m · 30 a</td><td>Mau</td><td>Mau</td><td class="n">70,3%</td><td class="c ok">VP</td><td>Mau</td><td class="n">60,9%</td><td class="c ok">VP</td></tr>
+    <tr><td class="c">12</td><td>Carro usado · 2924 DM · 24 m · 63 a</td><td>Bom</td><td>Mau</td><td class="n">70,3%</td><td class="c err">FP</td><td>Bom</td><td class="n">42,6%</td><td class="c ok">VN</td></tr>
+  </tbody>
+</table>
+<p class="caption" style="text-align:left">Tabela 1: Resultados dos 24 testes feitos na interface gráfica. VP = verdadeiro positivo, FP = falso positivo, VN = verdadeiro negativo, FN = falso negativo.</p>
+
+<div class="keep">
+<h3>5.1 Matrizes de confusão (12 casos)</h3>
+<div class="pair">
+  <div>
+    <strong>Árvore de Decisão</strong><br>
+    <table class="cm">
+      <tr><th></th><th class="c">Previsto: Mau</th><th class="c">Previsto: Bom</th></tr>
+      <tr><th>Real: Mau</th><td class="g">VP = 6</td><td class="r">FN = 0</td></tr>
+      <tr><th>Real: Bom</th><td class="r">FP = 1</td><td class="g">VN = 5</td></tr>
+    </table>
+  </div>
+  <div>
+    <strong>Regressão Logística</strong><br>
+    <table class="cm">
+      <tr><th></th><th class="c">Previsto: Mau</th><th class="c">Previsto: Bom</th></tr>
+      <tr><th>Real: Mau</th><td class="g">VP = 4</td><td class="r">FN = 2</td></tr>
+      <tr><th>Real: Bom</th><td class="r">FP = 1</td><td class="g">VN = 5</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<div class="keep">
+<h3>5.2 Precisão, recall e F-Score</h3>
+<table>
+  <thead><tr><th>Método</th><th class="n">VP</th><th class="n">FP</th><th class="n">VN</th><th class="n">FN</th><th class="n">Acurácia</th><th class="n">Precisão</th><th class="n">Recall</th><th class="n">F-Score</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Árvore de Decisão</strong></td><td class="n">6</td><td class="n">1</td><td class="n">5</td><td class="n">0</td><td class="n">91,7%</td><td class="n">85,7%</td><td class="n">100,0%</td><td class="n"><strong>92,3%</strong></td></tr>
+    <tr><td><strong>Regressão Logística</strong></td><td class="n">4</td><td class="n">1</td><td class="n">5</td><td class="n">2</td><td class="n">75,0%</td><td class="n">80,0%</td><td class="n">66,7%</td><td class="n"><strong>72,7%</strong></td></tr>
+  </tbody>
+</table>
+<p class="caption" style="text-align:left">Tabela 2: Métricas dos 24 testes manuais. Precisão = VP/(VP+FP); Recall = VP/(VP+FN); F-Score = 2·P·R/(P+R).</p>
+</div>
+<p>
+  Cálculos. Árvore: precisão = 6/7 = 0,857; recall = 6/6 = 1,000; F = 2·0,857·1,000/1,857 = 0,923.
+  Logística: precisão = 4/5 = 0,800; recall = 4/6 = 0,667; F = 2·0,800·0,667/1,467 = 0,727.
+</p>
+
+<div class="keep">
+<h3>5.3 Comparação com o conjunto de teste completo (300 clientes)</h3>
+<table>
+  <thead><tr><th>Método</th><th class="n">VP</th><th class="n">FP</th><th class="n">VN</th><th class="n">FN</th><th class="n">Acurácia</th><th class="n">Precisão</th><th class="n">Recall</th><th class="n">F-Score</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Árvore de Decisão</strong></td><td class="n">59</td><td class="n">80</td><td class="n">130</td><td class="n">31</td><td class="n">63,0%</td><td class="n">42,4%</td><td class="n">65,6%</td><td class="n">51,5%</td></tr>
+    <tr><td><strong>Regressão Logística</strong></td><td class="n">66</td><td class="n">65</td><td class="n">145</td><td class="n">24</td><td class="n">70,3%</td><td class="n">50,4%</td><td class="n">73,3%</td><td class="n"><strong>59,7%</strong></td></tr>
+  </tbody>
+</table>
+<p class="caption" style="text-align:left">Tabela 3: Métricas no conjunto de teste completo (30% da base, não usado no treino).</p>
+</div>
+
+<h3>5.4 Análise comparativa</h3>
+<ul>
+  <li><strong>Nos 24 testes manuais</strong>, a Árvore de Decisão foi melhor: acertou 11 de 12 casos, não deixou passar nenhum mau pagador (recall de 100%) e errou apenas o Caso 12 (FP). A Regressão Logística acertou 9 de 12. Ela deixou passar dois maus pagadores (Casos 1 e 6, FN) e recusou um bom pagador (Caso 2, FP).</li>
+  <li><strong>No conjunto de teste completo</strong>, porém, a Regressão Logística foi superior em todas as métricas (F-Score de 59,7% contra 51,5%). Com apenas 12 casos, um único acerto ou erro muda o recall em cerca de 17 pontos percentuais. Por isso, a amostra manual serve para validar o funcionamento da interface, e a avaliação estatisticamente mais confiável é a dos 300 clientes.</li>
+  <li><strong>Divergências:</strong> nos Casos 1, 2, 6 e 12 as técnicas discordaram. Nos Casos 1 e 2, as probabilidades ficaram próximas do limiar de 50%. Isso indica clientes de fronteira, nos quais o sistema deve ser usado como apoio, e não como decisão final.</li>
+  <li><strong>Interpretabilidade:</strong> a árvore gera poucas regras "se-então", fáceis de explicar ao cliente. Ela atribui a mesma probabilidade a todos os clientes de uma folha (por exemplo, 70,3% ou 9,0%). A regressão logística dá uma probabilidade contínua e quantifica o efeito de todas as variáveis por meio dos odds ratio.</li>
+  <li><strong>Custo dos erros:</strong> em crédito, um falso negativo (aprovar um mau pagador) costuma custar mais caro do que um falso positivo. Por isso, o recall da classe "mau pagador" é a métrica mais relevante, e os pesos de classe foram usados para favorecê-lo.</li>
+</ul>
+
+<h2>6. Conclusão</h2>
+<p>
+  O CrediSAD cumpre o objetivo de apoiar a decisão de concessão de crédito. Ele classifica solicitantes como bons ou
+  maus pagadores, explica cada decisão e permite comparar duas técnicas na mesma interface. Na amostra de 12 casos
+  testados manualmente, a Árvore de Decisão teve o melhor resultado (F-Score de 92,3% contra 72,7%). No conjunto de
+  teste completo, a Regressão Logística generalizou melhor (F-Score de 59,7% contra 51,5%). As duas técnicas se
+  complementam: a árvore oferece regras simples de comunicar, e a regressão logística oferece probabilidades mais
+  finas e um peso explícito para cada fator de risco.
+</p>
+
+<h2>7. Código-fonte</h2>
+<p>
+  Repositório: <span class="fill">[link do repositório GitHub]</span><br>
+  Para executar: <code>npm install</code> e <code>npm run dev</code> (http://localhost:3000). O comando
+  <code>npm run train</code> refaz o treinamento e gera <code>shared/model.json</code>.
+</p>
+
+</body>
+</html>

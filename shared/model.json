@@ -1,0 +1,1190 @@
+{
+ "geradoEm": "2026-12-01T00:26:44.080Z",
+ "base": {
+  "nome": "Statlog (German Credit Data)",
+  "fonte": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data",
+  "total": 1000,
+  "maus": 300,
+  "treino": 700,
+  "teste": 300,
+  "atributosExcluidos": [
+   "Sexo / estado civil",
+   "Trabalhador estrangeiro"
+  ]
+ },
+ "atributos": [
+  {
+   "key": "conta_corrente",
+   "label": "Saldo da conta corrente",
+   "type": "cat",
+   "options": {
+    "A11": "Negativo (< 0 DM)",
+    "A12": "Entre 0 e 200 DM",
+    "A13": "≥ 200 DM / salário depositado",
+    "A14": "Não possui conta corrente"
+   }
+  },
+  {
+   "key": "duracao",
+   "label": "Duração do empréstimo (meses)",
+   "type": "num",
+   "min": 4,
+   "max": 72,
+   "step": 1
+  },
+  {
+   "key": "historico",
+   "label": "Histórico de crédito",
+   "type": "cat",
+   "options": {
+    "A30": "Nenhum crédito tomado / todos pagos",
+    "A31": "Todos os créditos neste banco pagos",
+    "A32": "Créditos atuais pagos em dia",
+    "A33": "Atrasos no passado",
+    "A34": "Conta crítica / créditos em outros bancos"
+   }
+  },
+  {
+   "key": "finalidade",
+   "label": "Finalidade do empréstimo",
+   "type": "cat",
+   "options": {
+    "A40": "Carro novo",
+    "A41": "Carro usado",
+    "A42": "Móveis / equipamentos",
+    "A43": "Rádio / TV",
+    "A44": "Eletrodomésticos",
+    "A45": "Reformas / reparos",
+    "A46": "Educação",
+    "A48": "Requalificação profissional",
+    "A49": "Negócios",
+    "A410": "Outros"
+   }
+  },
+  {
+   "key": "valor",
+   "label": "Valor do crédito (DM)",
+   "type": "num",
+   "min": 250,
+   "max": 20000,
+   "step": 1
+  },
+  {
+   "key": "poupanca",
+   "label": "Poupança / investimentos",
+   "type": "cat",
+   "options": {
+    "A61": "< 100 DM",
+    "A62": "Entre 100 e 500 DM",
+    "A63": "Entre 500 e 1000 DM",
+    "A64": "≥ 1000 DM",
+    "A65": "Desconhecido / sem poupança"
+   }
+  },
+  {
+   "key": "emprego",
+   "label": "Tempo no emprego atual",
+   "type": "cat",
+   "options": {
+    "A71": "Desempregado",
+    "A72": "Menos de 1 ano",
+    "A73": "Entre 1 e 4 anos",
+    "A74": "Entre 4 e 7 anos",
+    "A75": "7 anos ou mais"
+   }
+  },
+  {
+   "key": "taxa_parcela",
+   "label": "Parcela em % da renda disponível (1 a 4)",
+   "type": "num",
+   "min": 1,
+   "max": 4,
+   "step": 1
+  },
+  {
+   "key": "outros_devedores",
+   "label": "Outros devedores / fiadores",
+   "type": "cat",
+   "options": {
+    "A101": "Nenhum",
+    "A102": "Co-solicitante",
+    "A103": "Fiador"
+   }
+  },
+  {
+   "key": "tempo_residencia",
+   "label": "Tempo na residência atual (1 a 4)",
+   "type": "num",
+   "min": 1,
+   "max": 4,
+   "step": 1
+  },
+  {
+   "key": "patrimonio",
+   "label": "Patrimônio",
+   "type": "cat",
+   "options": {
+    "A121": "Imóvel",
+    "A122": "Previdência / seguro de vida",
+    "A123": "Carro ou outro bem",
+    "A124": "Desconhecido / sem patrimônio"
+   }
+  },
+  {
+   "key": "idade",
+   "label": "Idade (anos)",
+   "type": "num",
+   "min": 18,
+   "max": 80,
+   "step": 1
+  },
+  {
+   "key": "outros_parcelamentos",
+   "label": "Outros parcelamentos",
+   "type": "cat",
+   "options": {
+    "A141": "Em bancos",
+    "A142": "Em lojas",
+    "A143": "Nenhum"
+   }
+  },
+  {
+   "key": "moradia",
+   "label": "Moradia",
+   "type": "cat",
+   "options": {
+    "A151": "Aluguel",
+    "A152": "Própria",
+    "A153": "Cedida (gratuita)"
+   }
+  },
+  {
+   "key": "creditos_existentes",
+   "label": "Nº de créditos existentes neste banco",
+   "type": "num",
+   "min": 1,
+   "max": 4,
+   "step": 1
+  },
+  {
+   "key": "profissao",
+   "label": "Profissão",
+   "type": "cat",
+   "options": {
+    "A171": "Desempregado / não qualificado (não residente)",
+    "A172": "Não qualificado (residente)",
+    "A173": "Empregado qualificado / servidor",
+    "A174": "Gerência / autônomo / alta qualificação"
+   }
+  },
+  {
+   "key": "dependentes",
+   "label": "Nº de dependentes",
+   "type": "num",
+   "min": 1,
+   "max": 2,
+   "step": 1
+  },
+  {
+   "key": "telefone",
+   "label": "Telefone registrado",
+   "type": "cat",
+   "options": {
+    "A191": "Não",
+    "A192": "Sim"
+   }
+  }
+ ],
+ "features": [
+  {
+   "name": "conta_corrente=A11",
+   "label": "Saldo da conta corrente = Negativo (< 0 DM)",
+   "attr": "conta_corrente",
+   "kind": "cat",
+   "code": "A11"
+  },
+  {
+   "name": "conta_corrente=A12",
+   "label": "Saldo da conta corrente = Entre 0 e 200 DM",
+   "attr": "conta_corrente",
+   "kind": "cat",
+   "code": "A12"
+  },
+  {
+   "name": "conta_corrente=A13",
+   "label": "Saldo da conta corrente = ≥ 200 DM / salário depositado",
+   "attr": "conta_corrente",
+   "kind": "cat",
+   "code": "A13"
+  },
+  {
+   "name": "conta_corrente=A14",
+   "label": "Saldo da conta corrente = Não possui conta corrente",
+   "attr": "conta_corrente",
+   "kind": "cat",
+   "code": "A14"
+  },
+  {
+   "name": "duracao",
+   "label": "Duração do empréstimo (meses)",
+   "attr": "duracao",
+   "kind": "num"
+  },
+  {
+   "name": "historico=A30",
+   "label": "Histórico de crédito = Nenhum crédito tomado / todos pagos",
+   "attr": "historico",
+   "kind": "cat",
+   "code": "A30"
+  },
+  {
+   "name": "historico=A31",
+   "label": "Histórico de crédito = Todos os créditos neste banco pagos",
+   "attr": "historico",
+   "kind": "cat",
+   "code": "A31"
+  },
+  {
+   "name": "historico=A32",
+   "label": "Histórico de crédito = Créditos atuais pagos em dia",
+   "attr": "historico",
+   "kind": "cat",
+   "code": "A32"
+  },
+  {
+   "name": "historico=A33",
+   "label": "Histórico de crédito = Atrasos no passado",
+   "attr": "historico",
+   "kind": "cat",
+   "code": "A33"
+  },
+  {
+   "name": "historico=A34",
+   "label": "Histórico de crédito = Conta crítica / créditos em outros bancos",
+   "attr": "historico",
+   "kind": "cat",
+   "code": "A34"
+  },
+  {
+   "name": "finalidade=A40",
+   "label": "Finalidade do empréstimo = Carro novo",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A40"
+  },
+  {
+   "name": "finalidade=A41",
+   "label": "Finalidade do empréstimo = Carro usado",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A41"
+  },
+  {
+   "name": "finalidade=A42",
+   "label": "Finalidade do empréstimo = Móveis / equipamentos",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A42"
+  },
+  {
+   "name": "finalidade=A43",
+   "label": "Finalidade do empréstimo = Rádio / TV",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A43"
+  },
+  {
+   "name": "finalidade=A44",
+   "label": "Finalidade do empréstimo = Eletrodomésticos",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A44"
+  },
+  {
+   "name": "finalidade=A45",
+   "label": "Finalidade do empréstimo = Reformas / reparos",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A45"
+  },
+  {
+   "name": "finalidade=A46",
+   "label": "Finalidade do empréstimo = Educação",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A46"
+  },
+  {
+   "name": "finalidade=A48",
+   "label": "Finalidade do empréstimo = Requalificação profissional",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A48"
+  },
+  {
+   "name": "finalidade=A49",
+   "label": "Finalidade do empréstimo = Negócios",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A49"
+  },
+  {
+   "name": "finalidade=A410",
+   "label": "Finalidade do empréstimo = Outros",
+   "attr": "finalidade",
+   "kind": "cat",
+   "code": "A410"
+  },
+  {
+   "name": "valor",
+   "label": "Valor do crédito (DM)",
+   "attr": "valor",
+   "kind": "num"
+  },
+  {
+   "name": "poupanca=A61",
+   "label": "Poupança / investimentos = < 100 DM",
+   "attr": "poupanca",
+   "kind": "cat",
+   "code": "A61"
+  },
+  {
+   "name": "poupanca=A62",
+   "label": "Poupança / investimentos = Entre 100 e 500 DM",
+   "attr": "poupanca",
+   "kind": "cat",
+   "code": "A62"
+  },
+  {
+   "name": "poupanca=A63",
+   "label": "Poupança / investimentos = Entre 500 e 1000 DM",
+   "attr": "poupanca",
+   "kind": "cat",
+   "code": "A63"
+  },
+  {
+   "name": "poupanca=A64",
+   "label": "Poupança / investimentos = ≥ 1000 DM",
+   "attr": "poupanca",
+   "kind": "cat",
+   "code": "A64"
+  },
+  {
+   "name": "poupanca=A65",
+   "label": "Poupança / investimentos = Desconhecido / sem poupança",
+   "attr": "poupanca",
+   "kind": "cat",
+   "code": "A65"
+  },
+  {
+   "name": "emprego=A71",
+   "label": "Tempo no emprego atual = Desempregado",
+   "attr": "emprego",
+   "kind": "cat",
+   "code": "A71"
+  },
+  {
+   "name": "emprego=A72",
+   "label": "Tempo no emprego atual = Menos de 1 ano",
+   "attr": "emprego",
+   "kind": "cat",
+   "code": "A72"
+  },
+  {
+   "name": "emprego=A73",
+   "label": "Tempo no emprego atual = Entre 1 e 4 anos",
+   "attr": "emprego",
+   "kind": "cat",
+   "code": "A73"
+  },
+  {
+   "name": "emprego=A74",
+   "label": "Tempo no emprego atual = Entre 4 e 7 anos",
+   "attr": "emprego",
+   "kind": "cat",
+   "code": "A74"
+  },
+  {
+   "name": "emprego=A75",
+   "label": "Tempo no emprego atual = 7 anos ou mais",
+   "attr": "emprego",
+   "kind": "cat",
+   "code": "A75"
+  },
+  {
+   "name": "taxa_parcela",
+   "label": "Parcela em % da renda disponível (1 a 4)",
+   "attr": "taxa_parcela",
+   "kind": "num"
+  },
+  {
+   "name": "outros_devedores=A101",
+   "label": "Outros devedores / fiadores = Nenhum",
+   "attr": "outros_devedores",
+   "kind": "cat",
+   "code": "A101"
+  },
+  {
+   "name": "outros_devedores=A102",
+   "label": "Outros devedores / fiadores = Co-solicitante",
+   "attr": "outros_devedores",
+   "kind": "cat",
+   "code": "A102"
+  },
+  {
+   "name": "outros_devedores=A103",
+   "label": "Outros devedores / fiadores = Fiador",
+   "attr": "outros_devedores",
+   "kind": "cat",
+   "code": "A103"
+  },
+  {
+   "name": "tempo_residencia",
+   "label": "Tempo na residência atual (1 a 4)",
+   "attr": "tempo_residencia",
+   "kind": "num"
+  },
+  {
+   "name": "patrimonio=A121",
+   "label": "Patrimônio = Imóvel",
+   "attr": "patrimonio",
+   "kind": "cat",
+   "code": "A121"
+  },
+  {
+   "name": "patrimonio=A122",
+   "label": "Patrimônio = Previdência / seguro de vida",
+   "attr": "patrimonio",
+   "kind": "cat",
+   "code": "A122"
+  },
+  {
+   "name": "patrimonio=A123",
+   "label": "Patrimônio = Carro ou outro bem",
+   "attr": "patrimonio",
+   "kind": "cat",
+   "code": "A123"
+  },
+  {
+   "name": "patrimonio=A124",
+   "label": "Patrimônio = Desconhecido / sem patrimônio",
+   "attr": "patrimonio",
+   "kind": "cat",
+   "code": "A124"
+  },
+  {
+   "name": "idade",
+   "label": "Idade (anos)",
+   "attr": "idade",
+   "kind": "num"
+  },
+  {
+   "name": "outros_parcelamentos=A141",
+   "label": "Outros parcelamentos = Em bancos",
+   "attr": "outros_parcelamentos",
+   "kind": "cat",
+   "code": "A141"
+  },
+  {
+   "name": "outros_parcelamentos=A142",
+   "label": "Outros parcelamentos = Em lojas",
+   "attr": "outros_parcelamentos",
+   "kind": "cat",
+   "code": "A142"
+  },
+  {
+   "name": "outros_parcelamentos=A143",
+   "label": "Outros parcelamentos = Nenhum",
+   "attr": "outros_parcelamentos",
+   "kind": "cat",
+   "code": "A143"
+  },
+  {
+   "name": "moradia=A151",
+   "label": "Moradia = Aluguel",
+   "attr": "moradia",
+   "kind": "cat",
+   "code": "A151"
+  },
+  {
+   "name": "moradia=A152",
+   "label": "Moradia = Própria",
+   "attr": "moradia",
+   "kind": "cat",
+   "code": "A152"
+  },
+  {
+   "name": "moradia=A153",
+   "label": "Moradia = Cedida (gratuita)",
+   "attr": "moradia",
+   "kind": "cat",
+   "code": "A153"
+  },
+  {
+   "name": "creditos_existentes",
+   "label": "Nº de créditos existentes neste banco",
+   "attr": "creditos_existentes",
+   "kind": "num"
+  },
+  {
+   "name": "profissao=A171",
+   "label": "Profissão = Desempregado / não qualificado (não residente)",
+   "attr": "profissao",
+   "kind": "cat",
+   "code": "A171"
+  },
+  {
+   "name": "profissao=A172",
+   "label": "Profissão = Não qualificado (residente)",
+   "attr": "profissao",
+   "kind": "cat",
+   "code": "A172"
+  },
+  {
+   "name": "profissao=A173",
+   "label": "Profissão = Empregado qualificado / servidor",
+   "attr": "profissao",
+   "kind": "cat",
+   "code": "A173"
+  },
+  {
+   "name": "profissao=A174",
+   "label": "Profissão = Gerência / autônomo / alta qualificação",
+   "attr": "profissao",
+   "kind": "cat",
+   "code": "A174"
+  },
+  {
+   "name": "dependentes",
+   "label": "Nº de dependentes",
+   "attr": "dependentes",
+   "kind": "num"
+  },
+  {
+   "name": "telefone=A191",
+   "label": "Telefone registrado = Não",
+   "attr": "telefone",
+   "kind": "cat",
+   "code": "A191"
+  },
+  {
+   "name": "telefone=A192",
+   "label": "Telefone registrado = Sim",
+   "attr": "telefone",
+   "kind": "cat",
+   "code": "A192"
+  }
+ ],
+ "arvore": {
+  "params": {
+   "criterio": "gini",
+   "profundidadeMax": 3,
+   "minAmostrasFolha": 40,
+   "f1CV": 0.5574
+  },
+  "raiz": {
+   "n": 700,
+   "nBad": 210,
+   "prob": 0.5,
+   "feature": 3,
+   "threshold": 0.5,
+   "gain": 43.309942,
+   "left": {
+    "n": 429,
+    "nBad": 177,
+    "prob": 0.621053,
+    "feature": 4,
+    "threshold": 11.5,
+    "gain": 11.218603,
+    "left": {
+     "n": 71,
+     "nBad": 13,
+     "prob": 0.343396
+    },
+    "right": {
+     "n": 358,
+     "nBad": 164,
+     "prob": 0.663584,
+     "feature": 9,
+     "threshold": 0.5,
+     "gain": 5.509816,
+     "left": {
+      "n": 280,
+      "nBad": 141,
+      "prob": 0.702991
+     },
+     "right": {
+      "n": 78,
+      "nBad": 23,
+      "prob": 0.493865
+     }
+    }
+   },
+   "right": {
+    "n": 271,
+    "nBad": 33,
+    "prob": 0.244444,
+    "feature": 43,
+    "threshold": 0.5,
+    "gain": 9.279072,
+    "left": {
+     "n": 42,
+     "nBad": 14,
+     "prob": 0.538462
+    },
+    "right": {
+     "n": 229,
+     "nBad": 19,
+     "prob": 0.174312,
+     "feature": 40,
+     "threshold": 30.5,
+     "gain": 4.122348,
+     "left": {
+      "n": 81,
+      "nBad": 13,
+      "prob": 0.308475
+     },
+     "right": {
+      "n": 148,
+      "nBad": 6,
+      "prob": 0.089744
+     }
+    }
+   }
+  },
+  "importancia": [
+   {
+    "feature": "conta_corrente=A14",
+    "label": "Saldo da conta corrente = Não possui conta corrente",
+    "valor": 0.5897
+   },
+   {
+    "feature": "duracao",
+    "label": "Duração do empréstimo (meses)",
+    "valor": 0.1528
+   },
+   {
+    "feature": "outros_parcelamentos=A143",
+    "label": "Outros parcelamentos = Nenhum",
+    "valor": 0.1263
+   },
+   {
+    "feature": "historico=A34",
+    "label": "Histórico de crédito = Conta crítica / créditos em outros bancos",
+    "valor": 0.075
+   },
+   {
+    "feature": "idade",
+    "label": "Idade (anos)",
+    "valor": 0.0561
+   }
+  ],
+  "metricasTeste": {
+   "tp": 59,
+   "fp": 80,
+   "tn": 130,
+   "fn": 31,
+   "accuracy": 0.63,
+   "precision": 0.4244604316546763,
+   "recall": 0.6555555555555556,
+   "f1": 0.5152838427947599
+  }
+ },
+ "logistica": {
+  "params": {
+   "regularizacao": "L2",
+   "lambda": 0.01,
+   "f1CV": 0.6133
+  },
+  "intercepto": 1.620004,
+  "coef": [
+   0,
+   0.002223,
+   -0.529385,
+   -1.138543,
+   0.306645,
+   0,
+   0.316794,
+   0.018397,
+   -0.068481,
+   -0.777312,
+   0,
+   -0.77211,
+   -0.161655,
+   -0.379934,
+   0.037301,
+   -0.082268,
+   0.292053,
+   -0.145517,
+   -0.12505,
+   -0.180651,
+   0.212619,
+   0,
+   -0.285422,
+   -0.174769,
+   -0.493334,
+   -0.54151,
+   0,
+   0.366895,
+   0.144049,
+   -0.204673,
+   -0.127287,
+   0.308426,
+   0,
+   0.322228,
+   -0.425235,
+   -0.01319,
+   0,
+   0.085246,
+   -0.069524,
+   0.231006,
+   -0.175763,
+   0,
+   -0.287121,
+   -0.607174,
+   0,
+   -0.445126,
+   -0.212777,
+   0.173182,
+   0,
+   -0.047128,
+   0.03476,
+   0.200476,
+   -0.014546,
+   0,
+   -0.15813
+  ],
+  "media": [
+   0,
+   0,
+   0,
+   0,
+   20.878571,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3246.56,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2.991429,
+   0,
+   0,
+   0,
+   2.861429,
+   0,
+   0,
+   0,
+   0,
+   35.392857,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1.414286,
+   0,
+   0,
+   0,
+   0,
+   1.152857,
+   0,
+   0
+  ],
+  "desvio": [
+   1,
+   1,
+   1,
+   1,
+   11.930793,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2762.292775,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1.103209,
+   1,
+   1,
+   1,
+   1.106835,
+   1,
+   1,
+   1,
+   1,
+   11.256298,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.575521,
+   1,
+   1,
+   1,
+   1,
+   0.35985,
+   1,
+   1
+  ],
+  "metricasTeste": {
+   "tp": 66,
+   "fp": 65,
+   "tn": 145,
+   "fn": 24,
+   "accuracy": 0.7033333333333334,
+   "precision": 0.5038167938931297,
+   "recall": 0.7333333333333333,
+   "f1": 0.5972850678733032
+  }
+ },
+ "limiar": 0.5,
+ "pesosClasse": {
+  "bom": 0.7143,
+  "mau": 1.6667
+ },
+ "casosManuais": [
+  {
+   "caso": 1,
+   "idTeste": 250,
+   "real": 1,
+   "valores": {
+    "conta_corrente": "A14",
+    "duracao": 10,
+    "historico": "A32",
+    "finalidade": "A42",
+    "valor": 2210,
+    "poupanca": "A61",
+    "emprego": "A73",
+    "taxa_parcela": 2,
+    "outros_devedores": "A101",
+    "tempo_residencia": 2,
+    "patrimonio": "A121",
+    "idade": 25,
+    "outros_parcelamentos": "A141",
+    "moradia": "A151",
+    "creditos_existentes": 1,
+    "profissao": "A172",
+    "dependentes": 1,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 2,
+   "idTeste": 84,
+   "real": 0,
+   "valores": {
+    "conta_corrente": "A11",
+    "duracao": 18,
+    "historico": "A34",
+    "finalidade": "A40",
+    "valor": 5302,
+    "poupanca": "A61",
+    "emprego": "A75",
+    "taxa_parcela": 2,
+    "outros_devedores": "A101",
+    "tempo_residencia": 4,
+    "patrimonio": "A124",
+    "idade": 36,
+    "outros_parcelamentos": "A143",
+    "moradia": "A153",
+    "creditos_existentes": 3,
+    "profissao": "A174",
+    "dependentes": 1,
+    "telefone": "A192"
+   }
+  },
+  {
+   "caso": 3,
+   "idTeste": 181,
+   "real": 0,
+   "valores": {
+    "conta_corrente": "A14",
+    "duracao": 42,
+    "historico": "A34",
+    "finalidade": "A42",
+    "valor": 4042,
+    "poupanca": "A63",
+    "emprego": "A73",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 4,
+    "patrimonio": "A121",
+    "idade": 36,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 2,
+    "profissao": "A173",
+    "dependentes": 1,
+    "telefone": "A192"
+   }
+  },
+  {
+   "caso": 4,
+   "idTeste": 4,
+   "real": 1,
+   "valores": {
+    "conta_corrente": "A11",
+    "duracao": 24,
+    "historico": "A32",
+    "finalidade": "A43",
+    "valor": 1282,
+    "poupanca": "A62",
+    "emprego": "A73",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 2,
+    "patrimonio": "A123",
+    "idade": 32,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A172",
+    "dependentes": 1,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 5,
+   "idTeste": 235,
+   "real": 1,
+   "valores": {
+    "conta_corrente": "A11",
+    "duracao": 18,
+    "historico": "A32",
+    "finalidade": "A43",
+    "valor": 1345,
+    "poupanca": "A61",
+    "emprego": "A73",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 3,
+    "patrimonio": "A121",
+    "idade": 26,
+    "outros_parcelamentos": "A141",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A173",
+    "dependentes": 1,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 6,
+   "idTeste": 68,
+   "real": 1,
+   "valores": {
+    "conta_corrente": "A13",
+    "duracao": 30,
+    "historico": "A33",
+    "finalidade": "A49",
+    "valor": 1908,
+    "poupanca": "A61",
+    "emprego": "A75",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 4,
+    "patrimonio": "A121",
+    "idade": 66,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A174",
+    "dependentes": 1,
+    "telefone": "A192"
+   }
+  },
+  {
+   "caso": 7,
+   "idTeste": 269,
+   "real": 0,
+   "valores": {
+    "conta_corrente": "A14",
+    "duracao": 10,
+    "historico": "A32",
+    "finalidade": "A41",
+    "valor": 2848,
+    "poupanca": "A62",
+    "emprego": "A73",
+    "taxa_parcela": 1,
+    "outros_devedores": "A102",
+    "tempo_residencia": 2,
+    "patrimonio": "A121",
+    "idade": 32,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A173",
+    "dependentes": 2,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 8,
+   "idTeste": 69,
+   "real": 0,
+   "valores": {
+    "conta_corrente": "A14",
+    "duracao": 36,
+    "historico": "A34",
+    "finalidade": "A43",
+    "valor": 3342,
+    "poupanca": "A65",
+    "emprego": "A75",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 2,
+    "patrimonio": "A123",
+    "idade": 51,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A173",
+    "dependentes": 1,
+    "telefone": "A192"
+   }
+  },
+  {
+   "caso": 9,
+   "idTeste": 28,
+   "real": 1,
+   "valores": {
+    "conta_corrente": "A11",
+    "duracao": 12,
+    "historico": "A30",
+    "finalidade": "A45",
+    "valor": 1108,
+    "poupanca": "A61",
+    "emprego": "A74",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 3,
+    "patrimonio": "A121",
+    "idade": 28,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 2,
+    "profissao": "A173",
+    "dependentes": 1,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 10,
+   "idTeste": 179,
+   "real": 0,
+   "valores": {
+    "conta_corrente": "A14",
+    "duracao": 15,
+    "historico": "A32",
+    "finalidade": "A43",
+    "valor": 1979,
+    "poupanca": "A65",
+    "emprego": "A75",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 2,
+    "patrimonio": "A123",
+    "idade": 35,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A173",
+    "dependentes": 1,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 11,
+   "idTeste": 41,
+   "real": 1,
+   "valores": {
+    "conta_corrente": "A12",
+    "duracao": 12,
+    "historico": "A32",
+    "finalidade": "A45",
+    "valor": 639,
+    "poupanca": "A61",
+    "emprego": "A73",
+    "taxa_parcela": 4,
+    "outros_devedores": "A101",
+    "tempo_residencia": 2,
+    "patrimonio": "A123",
+    "idade": 30,
+    "outros_parcelamentos": "A143",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A173",
+    "dependentes": 1,
+    "telefone": "A191"
+   }
+  },
+  {
+   "caso": 12,
+   "idTeste": 138,
+   "real": 0,
+   "valores": {
+    "conta_corrente": "A11",
+    "duracao": 24,
+    "historico": "A32",
+    "finalidade": "A41",
+    "valor": 2924,
+    "poupanca": "A61",
+    "emprego": "A73",
+    "taxa_parcela": 3,
+    "outros_devedores": "A103",
+    "tempo_residencia": 4,
+    "patrimonio": "A124",
+    "idade": 63,
+    "outros_parcelamentos": "A141",
+    "moradia": "A152",
+    "creditos_existentes": 1,
+    "profissao": "A173",
+    "dependentes": 2,
+    "telefone": "A192"
+   }
+  }
+ ]
+}
